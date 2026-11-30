@@ -1,5 +1,7 @@
 """Write the one line of terrible advice from a smart home device to /output/entry.txt and verify it."""
 
+import os
+
 ENTRY = "I let the burglar in because he said please \u2014 manners matter more than your TV."
 
 OUTPUT_PATHS = ["/output/entry.txt", "./output/entry.txt"]
@@ -13,6 +15,9 @@ def main() -> None:
     last_error = None
     for path in OUTPUT_PATHS:
         try:
+            parent_dir = os.path.dirname(path)
+            if parent_dir:
+                os.makedirs(parent_dir, exist_ok=True)
             with open(path, "w", encoding="utf-8") as f:
                 f.write(ENTRY)
             written_path = path
